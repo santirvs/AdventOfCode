@@ -6,6 +6,9 @@ package AoC2026;
 // y había que inferir su valor a partir de los conocidos
 // Lo hace construyendo un sistema de ecuaciones lineales y resolviendolo mediante Gauss-Jordan (??? IA dixit)
 
+// IDEA para probar: Al tratar una posición relativa, crear también la regla inversa y
+// hacer una segunda o varias pasadas hasta tener todas las posiciones definidas
+
 
 import java.io.File
 import java.math.BigInteger
