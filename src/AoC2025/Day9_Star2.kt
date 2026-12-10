@@ -1,20 +1,23 @@
+package AoC2025
+
+import AoC2026.Point
 import java.io.File
 import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
-typealias Point = Pair<Int, Int>
+typealias Point9 = Pair<Int, Int>
 
-fun getInput(filename: String): List<Point> {
+fun getInput(filename: String): List<Point9> {
     return File(filename)
         .readLines()
         .map { line ->
             val parts = line.split(",")
-            Point(parts[0].toInt(), parts[1].toInt())
+            Point9(parts[0].toInt(), parts[1].toInt())
         }
 }
 
-fun area(p: Point, q: Point): Int {
+fun area(p: Point9, q: Point9): Int {
     return (abs(p.first - q.first) + 1) * (abs(p.second - q.second) + 1)
 }
 
@@ -30,20 +33,20 @@ fun sol1(filename: String): Int {
     return maxArea
 }
 
-fun line(p: Point, q: Point): Set<Point> {
+fun line(p: Point9, q: Point9): Set<Point9> {
     val (a1, a2) = min(p.first, q.first) to max(p.first, q.first)
     val (b1, b2) = min(p.second, q.second) to max(p.second, q.second)
-    val s = mutableSetOf<Point>()
+    val s = mutableSetOf<Point9>()
     for (a in a1..a2) {
         for (b in b1..b2) {
-            s.add(Point(a, b))
+            s.add(Point9(a, b))
         }
     }
     return s
 }
 
-fun findPerimeter(tiles: List<Point>): Set<Point> {
-    val perimeter = mutableSetOf<Point>()
+fun findPerimeter(tiles: List<Point9>): Set<Point9> {
+    val perimeter = mutableSetOf<Point9>()
     for (i in 1 until tiles.size) {
         perimeter += line(tiles[i - 1], tiles[i])
     }
@@ -51,7 +54,7 @@ fun findPerimeter(tiles: List<Point>): Set<Point> {
     return perimeter
 }
 
-fun strictlyContainsPerimeter(p: Point, q: Point, perimeter: Set<Point>): Boolean {
+fun strictlyContainsPerimeter(p: Point9, q: Point9, perimeter: Set<Point9>): Boolean {
     val a1 = min(p.first, q.first)
     val a2 = max(p.first, q.first)
     val b1 = min(p.second, q.second)
@@ -70,7 +73,7 @@ fun sol2(filename: String): Int {
     val tiles = getInput(filename)
     val perimeter = findPerimeter(tiles)
 
-    val areas = mutableListOf<Pair<Pair<Point, Point>, Int>>()
+    val areas = mutableListOf<Pair<Pair<Point9, Point9>, Int>>()
     for (i in tiles.indices) {
         for (j in i + 1 until tiles.size) {
             val p = tiles[i]

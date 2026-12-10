@@ -1,3 +1,5 @@
+package AoC2025
+
 import java.util.Scanner
 
 // Simplemente, probar si hay espacio suficiente para todos los regalos (asumiendo que son de 3 x 3)

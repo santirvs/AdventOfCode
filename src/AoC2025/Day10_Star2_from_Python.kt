@@ -164,7 +164,7 @@ fun solveSystemMinSum(
 ): Int {
 
     val k = A[0].size - A.size
-    var minSum = INF
+    var minSum = AoC2026.INF
 
     for (params in paramComb(k, c)) {
         var sol = params.sum()
@@ -179,7 +179,7 @@ fun solveSystemMinSum(
             val a = s / A[i][i]
 
             if (a < 0 || s % A[i][i] != 0) {
-                sol = INF
+                sol = AoC2026.INF
                 break
             }
             sol += a
